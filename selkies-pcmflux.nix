@@ -12,7 +12,6 @@
 
   buildPythonPackage,
   pythonOlder,
-  pythonAtLeast,
 
   cargo,
   rustPlatform,
@@ -38,8 +37,8 @@ buildPythonPackage rec {
   version = "a8fac8d";
   pyproject = true;
 
-  # Supports Python 3.9–3.14
-  disabled = pythonOlder "3.9" || pythonAtLeast "3.15";
+  # Supports Python 3.9+
+  disabled = pythonOlder "3.9";
 
   src = fetchFromGitHub {
     owner = "selkies-project";
