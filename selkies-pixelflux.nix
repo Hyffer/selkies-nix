@@ -15,6 +15,9 @@
   cmake,
   nasm,
 
+  autoPatchelfHook,
+  autoAddDriverRunpath,
+
   setuptools,
   setuptools-rust,
   wheel,
@@ -73,6 +76,9 @@ buildPythonPackage rec {
     cmake
     nasm
     rustPlatform.bindgenHook
+
+    autoPatchelfHook
+    autoAddDriverRunpath # add `/run/opengl-driver/lib`
   ];
 
   dontUseCmakeConfigure = true;
@@ -91,6 +97,23 @@ buildPythonPackage rec {
     libgbm
     mesa
     wayland
+  ];
+
+  # There are some libraries `dlopen` at run time but not linked:
+  # https://github.com/selkies-project/pixelflux/blob/946b8f6988186f234ed70b967b8d4709352a5f47/LICENSES.md#native-libraries-and-vendored-code
+  #
+  # Use `appendRunpaths` instead of `runtimeDependencies`,
+  # because the latter only applies to dynamic executable, not to shared library.
+  # https://github.com/NixOS/nixpkgs/blob/ee0cccd07bd7a4a6dc85e6163919de3df3fa659e/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py#L403-L408
+  appendRunpaths = [
+    (lib.makeLibraryPath (
+      with pkgs;
+      [
+        wayland
+        libglvnd
+        pipewire
+      ]
+    ))
   ];
 
   pythonImportsCheck = [ "pixelflux" ];

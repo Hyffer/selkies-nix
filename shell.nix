@@ -9,12 +9,16 @@ let
     };
   };
 
+  selkies = import ./default.nix { inherit pkgs; };
+
 in
 pkgs.mkShell {
   packages = [
-    (python.withPackages (python-pkgs: [
-      python-pkgs.pcmflux
-      python-pkgs.pixelflux
-    ]))
-  ];
+    selkies
+  ]
+  ++ (with pkgs; [
+    sway
+    foot
+    wev
+  ]);
 }
