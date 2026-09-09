@@ -1,4 +1,4 @@
-# https://github.com/selkies-project/pixelflux/tree/946b8f6988186f234ed70b967b8d4709352a5f47
+# https://github.com/selkies-project/pixelflux/tree/57995fbdfe328852ee1d2265de69d5c710555325
 
 {
   pkgs,
@@ -34,7 +34,7 @@ assert lib.assertMsg (lib.versionAtLeast setuptools.version "61.0")
 
 buildPythonPackage rec {
   pname = "selkies-pixelflux";
-  version = "946b8f6";
+  version = "57995fb";
   pyproject = true;
 
   # Supports Python 3.9+
@@ -44,7 +44,7 @@ buildPythonPackage rec {
     owner = "selkies-project";
     repo = "pixelflux";
     rev = "${version}";
-    hash = "sha256-yEmoI64IbE6cuyGz5i5U4xwReMe0/db0uiWEQWNvvmY=";
+    hash = "sha256-VAs5IxIK7sFmRb41xUjaakEVLGjUTop0dZtM0rNrWKg=";
   };
 
   cargoRoot = "pixelflux";

@@ -1,4 +1,4 @@
-# https://github.com/selkies-project/pcmflux/tree/a8fac8d
+# https://github.com/selkies-project/pcmflux/tree/a489f798ec615d31d37f79553068c39db0b980b8
 # "Uses setuptools-rust to build and package the pcmflux PyO3 extension."
 
 # reference:
@@ -34,7 +34,7 @@ assert lib.assertMsg (lib.versionAtLeast setuptools.version "61.0")
 
 buildPythonPackage rec {
   pname = "selkies-pcmflux";
-  version = "a8fac8d";
+  version = "a489f79";
   pyproject = true;
 
   # Supports Python 3.9+
@@ -44,7 +44,7 @@ buildPythonPackage rec {
     owner = "selkies-project";
     repo = "pcmflux";
     rev = "${version}";
-    hash = "sha256-BOTlU9zMO7nR8/whqZQiWmvZz/irxmHrXJylV5lk+yI=";
+    hash = "sha256-s9phXEKMTlgJNtSLxaqg+tls6InRY2cWLy9BKXaiynU=";
   };
 
   cargoRoot = "pcmflux";

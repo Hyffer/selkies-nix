@@ -20,5 +20,6 @@ pkgs.mkShell {
     sway
     foot
     wev
+    wayvnc
   ]);
 }

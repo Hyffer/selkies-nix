@@ -36,13 +36,13 @@
 
 let
   pname = "selkies";
-  version = "9209add";
+  version = "b968a63";
 
   selkiesSrc = fetchFromGitHub {
     owner = "selkies-project";
     repo = "${pname}";
     rev = "${version}";
-    hash = "sha256-QOQ0q5VAV404rRe+cmcJBgBOE6XLqgNbmMDB1PmvfH8=";
+    hash = "sha256-CUHVhrdWK2MC3N37s3vyDMDUBz13sQb6Q2VEZyyVAbg=";
   };
 
   nodejs = pkgs.nodejs_26;
