@@ -67,7 +67,7 @@ buildPythonApplication rec {
   # Supports Python 3.9+
   disabled = pythonOlder "3.9";
 
-  # nixpkgs lacks some required python packages or versions,
+  # TODO: nixpkgs lacks some required python packages or versions,
   # temporarily omit them.
   postPatch = ''
     substituteInPlace pyproject.toml \

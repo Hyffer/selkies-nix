@@ -8,12 +8,12 @@ Package selkies for nix, following its packaging procedure of deb, rpm and etc.
 
 According to the [github ci](https://github.com/selkies-project/selkies/actions/runs/34010619007), Selkies' packaging process is described as follows:
 
-1. Obtains pixelflux and pcmflux wheels form there respective repo's ci
+1. Obtain pixelflux and pcmflux wheels from there respective repos' ci
 2. Build selkies wheel
     1. [Bundle web client](https://github.com/selkies-project/selkies/blob/9209add4df273b53c27d863aa11a64c00092417a/scripts/ci/build-web.sh)
     2. Build the wheel
 3. [Create native packages](https://github.com/selkies-project/selkies/blob/9209add4df273b53c27d863aa11a64c00092417a/infra/packaging/deb.sh)
-    1. Compile joystick and webcam interposer
+    1. Compile joystick and webcam interposer (TODO)
 
 ## Acknowledgement
 
