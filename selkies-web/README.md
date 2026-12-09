@@ -1,1 +1,0 @@
-Npm lock files are generated on selkies commit 9209add by node v26.8.1 and npm 11.19.0 at 2026-09-07, then injected to build nix package. (They can be removed if lock files are saved to selkies' git repo one day.)

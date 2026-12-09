@@ -1,4 +1,4 @@
-# https://github.com/selkies-project/selkies/tree/9209add4df273b53c27d863aa11a64c00092417a
+# https://github.com/selkies-project/selkies/tree/2.2.1
 
 {
   pkgs,
@@ -18,7 +18,6 @@
   pillow,
   pulsectl-asyncio,
   dnspython,
-  ifaddr,
   cffi,
   cryptography,
   google-crc32c,
@@ -29,6 +28,7 @@
   aiofiles,
   uvloop,
   nvidia-ml-py,
+  importlib-resources,
 
   selkies-pcmflux,
   selkies-pixelflux,
@@ -36,13 +36,13 @@
 
 let
   pname = "selkies";
-  version = "b968a63";
+  version = "2.2.1";
 
   selkiesSrc = fetchFromGitHub {
     owner = "selkies-project";
     repo = "${pname}";
     rev = "${version}";
-    hash = "sha256-CUHVhrdWK2MC3N37s3vyDMDUBz13sQb6Q2VEZyyVAbg=";
+    hash = "sha256-RDfNzxcyqUI/tGWg7hi6gx8vesR3qPTOs0sCR0ktSS4=";
   };
 
   nodejs = pkgs.nodejs_26;
@@ -76,10 +76,7 @@ buildPythonApplication rec {
         "aiohttp>=3.13.5; python_version >= '3.10'" \
       --replace-fail \
         "cryptography>=50.0.0" \
-        "cryptography>=48.0.0" \
-      --replace-fail \
-        "\"aitop\"," \
-        ""
+        "cryptography>=48.0.0"
   '';
 
   # Bundle web client
@@ -104,7 +101,6 @@ buildPythonApplication rec {
     selkies-pixelflux
     pulsectl-asyncio
     dnspython
-    ifaddr
     cffi
     cryptography
     google-crc32c
@@ -115,7 +111,8 @@ buildPythonApplication rec {
     aiofiles
     uvloop
     nvidia-ml-py
-    # aitop
+  ] ++ lib.optionals (pythonOlder "3.10") [
+    importlib-resources
   ];
 
   pythonImportsCheck = [

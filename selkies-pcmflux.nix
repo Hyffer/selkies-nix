@@ -1,4 +1,4 @@
-# https://github.com/selkies-project/pcmflux/tree/a489f798ec615d31d37f79553068c39db0b980b8
+# https://github.com/selkies-project/pcmflux/tree/2.2.1
 # "Uses setuptools-rust to build and package the pcmflux PyO3 extension."
 
 # reference:
@@ -17,6 +17,7 @@
   rustPlatform,
   rustc,
   pkg-config,
+  cmake,
 
   setuptools,
   setuptools-rust,
@@ -34,7 +35,7 @@ assert lib.assertMsg (lib.versionAtLeast setuptools.version "61.0")
 
 buildPythonPackage rec {
   pname = "selkies-pcmflux";
-  version = "a489f79";
+  version = "2.2.1";
   pyproject = true;
 
   # Supports Python 3.9+
@@ -44,7 +45,7 @@ buildPythonPackage rec {
     owner = "selkies-project";
     repo = "pcmflux";
     rev = "${version}";
-    hash = "sha256-s9phXEKMTlgJNtSLxaqg+tls6InRY2cWLy9BKXaiynU=";
+    hash = "sha256-36BON+JWM5Gr+whqqQ1Li91+LTkZdkKuh28+KzqX62g=";
   };
 
   cargoRoot = "pcmflux";
@@ -55,7 +56,7 @@ buildPythonPackage rec {
       src
       cargoRoot
       ;
-    hash = "sha256-/2wt5leA+tSVe+mx7CqSAQhsU+H9yEuyOEtmkzZAsbQ=";
+    hash = "sha256-rjRmu2t81NNes2+OdPN8DTEg3kkyly3j/xSH2Uxs+UQ=";
   };
 
   build-system = [
@@ -69,11 +70,14 @@ buildPythonPackage rec {
     rustPlatform.cargoSetupHook
     rustc
     pkg-config
+    cmake
   ];
+
+  # CMake is invoked by opusic-sys during the Cargo build.
+  dontUseCmakeConfigure = true;
 
   buildInputs = with pkgs; [
     libpulseaudio
-    libopus
   ];
 
   pythonImportsCheck = [ "pcmflux" ];

@@ -1,4 +1,4 @@
-# https://github.com/selkies-project/pixelflux/tree/57995fbdfe328852ee1d2265de69d5c710555325
+# https://github.com/selkies-project/pixelflux/tree/2.2.3
 
 {
   pkgs,
@@ -34,7 +34,7 @@ assert lib.assertMsg (lib.versionAtLeast setuptools.version "61.0")
 
 buildPythonPackage rec {
   pname = "selkies-pixelflux";
-  version = "57995fb";
+  version = "2.2.3";
   pyproject = true;
 
   # Supports Python 3.9+
@@ -44,7 +44,7 @@ buildPythonPackage rec {
     owner = "selkies-project";
     repo = "pixelflux";
     rev = "${version}";
-    hash = "sha256-VAs5IxIK7sFmRb41xUjaakEVLGjUTop0dZtM0rNrWKg=";
+    hash = "sha256-8QNc5fdN5X2XiLusLPSWAvod5ZTteupjViocS9nwDwA=";
   };
 
   cargoRoot = "pixelflux";
@@ -55,7 +55,7 @@ buildPythonPackage rec {
       src
       cargoRoot
       ;
-    hash = "sha256-JS5xZb3QKLitVj1IB53WTR+JA00xp+SYGITqlszUwc8=";
+    hash = "sha256-qjdsyVTWf+JZiu0Pklk64W7RQbU1k8+vpa9rzIW8f3Q=";
   };
 
   build-system = [
@@ -85,12 +85,15 @@ buildPythonPackage rec {
 
   buildInputs = with pkgs; [
     x264
-    ffmpeg
+    x265
+    libvpx
+    svt-av1
+    dav1d
+    libde265
     pixman
     libx11
     libxext
     libxfixes
-    libva
     libdrm
     libinput
     libxkbcommon
@@ -112,6 +115,7 @@ buildPythonPackage rec {
         wayland
         libglvnd
         pipewire
+        libva
       ]
     ))
   ];

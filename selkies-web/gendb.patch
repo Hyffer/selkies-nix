@@ -1,0 +1,36 @@
+--- a/gendb.js
++++ b/gendb.js
+@@ -116,32 +116,7 @@
+ }
+ 
+ async function main() {
+-  const token = githubToken();
+-  const headers = { Accept: 'application/vnd.github+json', ...(token ? { Authorization: `Bearer ${token}` } : {}) };
+-
+-  let fileContent;
+-  let commit;
+-  let body;
+-  let blob;
+-  try {
+-    commit = (await (await fetchOk(`${API}/repos/${DB_REPO}/commits/${DB_BRANCH}`, headers)).json()).sha;
+-    blob = (await (await fetchOk(`${API}/repos/${DB_REPO}/contents/${DB_FILE}?ref=${commit}`, headers)).json()).sha;
+-    const url = `https://raw.githubusercontent.com/${DB_REPO}/${commit}/${DB_FILE}`;
+-    console.log(`Fetching controller DB from ${url}...`);
+-    body = Buffer.from(await (await fetchOk(url)).arrayBuffer());
+-  } catch (error) {
+-    console.error('Error fetching game controller DB:', error);
+-    return;
+-  }
+-  const digest = gitBlobSha(body);
+-  if (!/^[0-9a-f]{40}$/.test(String(commit)) || digest !== blob) {
+-    console.error(`Controller DB at ${commit} hashes to blob ${digest}, not the ${blob} GitHub names; refusing it.`);
+-    process.exitCode = 1;
+-    return;
+-  }
+-  fileContent = body.toString('utf8');
+-  console.log(`Fetched controller DB at ${commit} (blob ${blob}).`);
+-  
++  const fileContent = fs.readFileSync("@sdlGameControllerDB@", 'utf8');
+   console.log('Starting conversion...');
+ 
+   // Clean before writing: stale mappings from an older SDL DB revision must not
