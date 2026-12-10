@@ -24,16 +24,16 @@
 }:
 
 assert lib.assertMsg (lib.versionAtLeast rustc.version "1.89")
-  "selkies-pixelflux requires rustc >= 1.89";
+  "pixelflux requires rustc >= 1.89";
 
 assert lib.assertMsg (lib.versionAtLeast cargo.version "1.89")
-  "selkies-pixelflux requires cargo >= 1.89";
+  "pixelflux requires cargo >= 1.89";
 
 assert lib.assertMsg (lib.versionAtLeast setuptools.version "61.0")
-  "selkies-pixelflux requires setuptools >= 61.0";
+  "pixelflux requires setuptools >= 61.0";
 
 buildPythonPackage rec {
-  pname = "selkies-pixelflux";
+  pname = "pixelflux";
   version = "2.2.3";
   pyproject = true;
 
@@ -42,7 +42,7 @@ buildPythonPackage rec {
 
   src = fetchFromGitHub {
     owner = "selkies-project";
-    repo = "pixelflux";
+    repo = "${pname}";
     rev = "${version}";
     hash = "sha256-8QNc5fdN5X2XiLusLPSWAvod5ZTteupjViocS9nwDwA=";
   };

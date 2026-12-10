@@ -25,16 +25,16 @@
 }:
 
 assert lib.assertMsg (lib.versionAtLeast rustc.version "1.88")
-  "selkies-pcmflux requires rustc >= 1.88";
+  "pcmflux requires rustc >= 1.88";
 
 assert lib.assertMsg (lib.versionAtLeast cargo.version "1.88")
-  "selkies-pcmflux requires cargo >= 1.88";
+  "pcmflux requires cargo >= 1.88";
 
 assert lib.assertMsg (lib.versionAtLeast setuptools.version "61.0")
-  "selkies-pcmflux requires setuptools >= 61.0";
+  "pcmflux requires setuptools >= 61.0";
 
 buildPythonPackage rec {
-  pname = "selkies-pcmflux";
+  pname = "pcmflux";
   version = "2.2.1";
   pyproject = true;
 
@@ -43,7 +43,7 @@ buildPythonPackage rec {
 
   src = fetchFromGitHub {
     owner = "selkies-project";
-    repo = "pcmflux";
+    repo = "${pname}";
     rev = "${version}";
     hash = "sha256-36BON+JWM5Gr+whqqQ1Li91+LTkZdkKuh28+KzqX62g=";
   };
