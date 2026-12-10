@@ -104,6 +104,15 @@ in
       description = "GUI/compositor package to execute.";
     };
 
+    guiEntry = lib.mkOption {
+      type = lib.types.str;
+      default = lib.getExe cfg.guiPackage;
+      description = ''
+        Path to the GUI/compositor executable.
+        When explicitly set, this option takes precedence over `guiPackage`.
+      '';
+    };
+
     guiEnvs = lib.mkOption {
       type = lib.types.attrsOf lib.types.str;
       default = {
@@ -163,7 +172,7 @@ in
         Type = "simple";
         Environment = mkEnvironment ({ XDG_RUNTIME_DIR = "%t/selkies-%i"; } // cfg.guiEnvs);
         ExecStartPre = lib.optional (!cfg.guiFirst) "${waitForSocket} %t/selkies-%i/${cfg.socketFile}";
-        ExecStart = lib.escapeShellArgs ([ (lib.getExe cfg.guiPackage) ] ++ cfg.guiArgs);
+        ExecStart = lib.escapeShellArgs ([ cfg.guiEntry ] ++ cfg.guiArgs);
         TimeoutStopSec = "5s";
       };
     };
