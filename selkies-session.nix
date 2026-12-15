@@ -142,6 +142,18 @@ in
       default = "wayland-1";
       description = "Wayland/X11 socket file.";
     };
+
+    X-SwitchMethod = lib.mkOption {
+      type = lib.types.enum [
+        null
+        "reload"
+        "restart"
+        "stop-start"
+        "keep-old"
+      ];
+      default = "restart";
+      description = "Home Manager `systemd.user.services.<name>.Unit.X-SwitchMethod` option";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -164,8 +176,9 @@ in
     systemd.user.services."selkies-session-gui@" = {
       Unit = {
         Description = "GUI of session %i";
+        Requires = [ sessionUnit ];
         After = lib.optional (!cfg.guiFirst) selkiesUnit;
-        PartOf = [ sessionUnit ];
+        X-SwitchMethod = cfg.X-SwitchMethod;
       };
 
       Service = {
@@ -180,8 +193,9 @@ in
     systemd.user.services."selkies-session-selkies@" = {
       Unit = {
         Description = "Selkies of session %i";
+        Requires = [ sessionUnit ];
         After = lib.optional cfg.guiFirst guiUnit;
-        PartOf = [ sessionUnit ];
+        X-SwitchMethod = cfg.X-SwitchMethod;
       };
 
       Service = {
